@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Performance App v2</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <h1>Student Performance App v2</h1>
+
+  <!-- Input section for adding new students -->
+  <div class="input-section">
+    <label for="studentName">Student Name:</label>
+    <input 
+      type="text" 
+      id="studentName" 
+      placeholder="Enter student name" 
+      autocomplete="off"
+    />
+
+    <label for="score">Score:</label>
+    <input 
+      type="number" 
+      id="score" 
+      min="0" 
+      max="100" 
+      placeholder="Enter score (0–100)" 
+    />
+
+    <button id="addBtn">Add Student</button>
+  </div>
+
+  <!-- Edit form (hidden by default) -->
+  <div id="editForm" style="display: none;">
+    <h2>Edit Student</h2>
+    
+    <input type="hidden" id="editId" />
+
+    <label for="editName">Name:</label>
+    <input type="text" id="editName" />
+
+    <label for="editScore">Score:</label>
+    <input type="number" id="editScore" min="0" max="100" />
+
+    <div class="edit-buttons">
+      <button id="saveEditBtn">Save Changes</button>
+      <button id="cancelEditBtn">Cancel</button>
+    </div>
+
+    <div id="editError" class="error-message"></div>
+  </div>
+
+  <!-- Table displaying students -->
+  <table id="resultsTable">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Score</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody"> <!-- fixed here -->
+      <!-- Rows will be added here by JavaScript -->
+    </tbody>
+  </table>
+
+  <!-- Optional feedback area -->
+  <p id="feedback"></p>
+
+  <!-- JavaScript connection -->
+  <script src="script.js"></script>
+
+</body>
+</html>
